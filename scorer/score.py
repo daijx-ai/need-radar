@@ -926,6 +926,8 @@ def is_watch_source(sig):
 
 
 def watch_reason(sig, gate, is_candidate):
+    if is_watch_source(sig) and not sig.get("created_at") and sig.get("signal_type") in ("question", "complaint", "review"):
+        return "原帖时间未知，仅供查阅，不计入近期需求。"
     if is_candidate:
         return "候选信号：有需求语言，但分数、聚类或去重后未进入主榜，先观察。"
     if gate["source_tier"] == "A" and sig.get("signal_type") in ("launch", "ranking"):
@@ -948,10 +950,15 @@ def watch_summary(sig):
     return text
 
 
-def build_watchlist(signals, used_keys, limit=24):
+def build_watchlist(signals, used_keys, limit=24, as_of=None):
     rows = []
     seen = set()
     for sig in signals:
+        # Apply the main list's time window before deduplication and the slot limit.
+        # Rankings and trends are context, often without a publication date.
+        undated_social = is_watch_source(sig) and not sig.get("created_at")
+        if not undated_social and sig.get("signal_type") in ("question", "complaint", "review") and not is_recent_signal(sig, as_of):
+            continue
         key = signal_key(sig)
         if key in used_keys or key in seen:
             continue
@@ -969,6 +976,7 @@ def build_watchlist(signals, used_keys, limit=24):
             "id": sig.get("id") or key,
             "title": deh(best_title(sig)),
             "summary": watch_summary(sig),
+            "created_at": sig.get("created_at", ""),
             "source": sig.get("source", ""),
             "source_label": sig.get("source_label", ""),
             "region": sig.get("region", ""),

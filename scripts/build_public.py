@@ -88,6 +88,7 @@ def sanitize_watch(row):
         "id", "stable_id", "region", "popularity", "comments", "signal_type", "gate",
         "intent_type", "noise_type", "source_tier", "source_tier_label",
     ))
+    result["created_at"] = clean_text(row.get("created_at"), 64)
     for key, limit in (("title", 180), ("summary", 360), ("source", 60), ("source_label", 80), ("reason", 240)):
         result[key] = clean_text(row.get(key), limit)
     result["url"] = clean_url(row.get("url"))

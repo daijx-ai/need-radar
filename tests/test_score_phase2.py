@@ -409,6 +409,22 @@ class Phase2ScoringTest(unittest.TestCase):
         self.assertIn("input_hash", rec)
         self.assertIn("updated_at", rec)
 
+    def test_watchlist_does_not_recycle_archived_questions(self):
+        def question(date):
+            return signal(source="stackexchange", source_label="Stack Exchange · Software Recommendations",
+                          title="Tool to split MP4 videos", text="I'm looking for a tool which can split MP4 video files.",
+                          url="https://softwarerecs.stackexchange.com/questions/3382/tool-to-split-mp4-videos",
+                          created_at=date)
+
+        now = datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc)
+        old = question("2014-04-19T00:00:00Z")
+        self.assertTrue(score.need_candidate(old))
+        for date in ("2014-04-19T00:00:00Z", "", "invalid", "2026-12-13T00:00:00Z"):
+            self.assertEqual(score.build_watchlist([question(date)], set(), as_of=now), [])
+        boundary = "2026-11-12T00:00:00Z"
+        rows = score.build_watchlist([old, question(boundary)], set(), limit=1, as_of=now)
+        self.assertEqual([row["created_at"] for row in rows], [boundary])
+
     def test_watchlist_keeps_social_candidates_outside_main_rank(self):
         sig = signal(
             id="watch-1",
@@ -431,7 +447,9 @@ class Phase2ScoringTest(unittest.TestCase):
         self.assertIn(item["gate"], {"real_need", "possible_need"})
         self.assertEqual(item["source_tier"], "B")
         self.assertIn("reason", item)
-        self.assertIn("候选", item["reason"])
+        self.assertIn("原帖时间未知", item["reason"])
+        sig["created_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        self.assertIn("候选", score.build_watchlist([sig], set())[0]["reason"])
 
     def test_watchlist_keeps_commercial_and_trend_context(self):
         producthunt = signal(

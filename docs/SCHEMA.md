@@ -66,7 +66,8 @@ form ∈ `Web App`/`微信小程序`/`Chrome 扩展`/`API/服务`/`移动 App`/`
 核心用途是把榜单从“热度/打分”改成“购买理由卡片”：谁在什么场景下，为什么可能付费，现在怎么凑合，第一版该怎么验证。
 
 **WatchItem**：
-`{ id, stable_id, title, summary, source, source_label, region, url, popularity, comments, signal_type, gate, intent_type, noise_type, source_tier, source_tier_label, reason }`。
+`{ id, stable_id, title, summary, source, source_label, region, url, created_at, popularity, comments, signal_type, gate, intent_type, noise_type, source_tier, source_tier_label, reason }`。
+提问、抱怨和评论按原帖时间 `created_at` 取最近 30 天，时间无效或在未来时不入池。时间缺失时仅保留带“原帖时间未知”说明的社交观察项。榜单和趋势等背景可以没有时间。旧版公开快照可能缺少此字段，不能用快照日期推断发帖日期。
 观察池只放未进入主榜但值得继续追踪的信号：过闸但分数/聚类不足的候选、社交源显式需求、以及 D 类泛热榜背景。它不是高置信机会，不参与主榜排名。
 
 **Meta**：

@@ -20,7 +20,7 @@ class PublicBuildTest(unittest.TestCase):
                 "evidence": [{"title": "Original", "url": "https://example.com/post?utm_source=test"}],
                 "personas": {"private": "not public"},
             }],
-            "watchlist": [],
+            "watchlist": [{"created_at": "2026-07-14T08:00:00+08:00", "text": "private body"}],
             "attention": {"items": [], "limits": {}, "summary": {}},
         })
 
@@ -30,6 +30,8 @@ class PublicBuildTest(unittest.TestCase):
         self.assertNotIn("personas", serialized)
         self.assertIn("[redacted-email]", payload["needs"][0]["title"])
         self.assertEqual(payload["needs"][0]["evidence"][0]["url"], "https://example.com/post")
+        self.assertEqual(payload["watchlist"][0]["created_at"], "2026-07-14T08:00:00+08:00")
+        self.assertNotIn("private body", serialized)
 
     def test_public_status_drops_stdout_and_errors(self):
         status = sanitize_status({
