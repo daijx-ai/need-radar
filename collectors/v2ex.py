@@ -34,7 +34,7 @@ def run():
                 continue
             text = (t.get("content") or "").strip()[:500]
             replies = int(t.get("replies") or 0)
-            created_at = unix_to_iso(t.get("last_touched") or t.get("created") or 0)
+            created_at = unix_to_iso(t.get("created"))
             stype = detect_signal_type(title, text, "discussion")
             seen[tid] = mk_signal(
                 id=f"v2ex-{tid}", source="v2ex", source_label="V2EX",

@@ -1,4 +1,7 @@
 import unittest
+from unittest.mock import patch
+
+from collectors import v2ex
 
 from collectors.github_trending import parse_trending_html
 from collectors.producthunt import parse_feed
@@ -39,6 +42,15 @@ GITHUB_TRENDING_SAMPLE = """
 
 
 class HighSignalCollectorTest(unittest.TestCase):
+    def test_v2ex_reply_does_not_refresh_topic_creation_date(self):
+        topics = [{"id": 1, "title": "求推荐", "created": 1500000000, "last_touched": 1800000000},
+                  {"id": 2, "title": "求助", "last_touched": 1800000000}]
+        with patch.object(v2ex, "get_json", return_value=topics), patch.object(v2ex, "write_raw") as save, \
+                patch.object(v2ex.time, "sleep"):
+            v2ex.run()
+        self.assertEqual([row["created_at"] for row in save.call_args.args[1]],
+                         [v2ex.unix_to_iso(1500000000), ""])
+
     def test_producthunt_feed_entry_becomes_commercial_launch_signal(self):
         signals = parse_feed(PRODUCTHUNT_SAMPLE.encode("utf-8"))
 
