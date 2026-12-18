@@ -2,46 +2,46 @@
  "schema_version": 2,
  "mode": "github",
  "status": "degraded",
- "started_at": "2026-12-17T06:33:37+00:00",
- "finished_at": "2026-12-17T06:34:43+00:00",
- "generated_at": "2026-12-17T06:34:43+00:00",
- "needs": 5,
+ "started_at": "2026-12-18T05:52:59+00:00",
+ "finished_at": "2026-12-18T05:54:05+00:00",
+ "generated_at": "2026-12-18T05:54:04+00:00",
+ "needs": 4,
  "collectors": [
   {
    "label": "aihot",
    "status": "empty",
    "count": 0,
-   "secs": 22.6
+   "secs": 21.9
   },
   {
    "label": "apple_appstore",
    "status": "success",
-   "count": 80,
-   "secs": 10.6
+   "count": 50,
+   "secs": 9.7
   },
   {
    "label": "follow_builders",
    "status": "success",
    "count": 16,
-   "secs": 0.2
+   "secs": 0.1
   },
   {
    "label": "github_trending",
    "status": "success",
-   "count": 12,
-   "secs": 0.1
+   "count": 11,
+   "secs": 1.2
   },
   {
    "label": "hackernews",
    "status": "success",
-   "count": 257,
-   "secs": 3.3
+   "count": 258,
+   "secs": 2.7
   },
   {
    "label": "huggingface",
    "status": "success",
    "count": 80,
-   "secs": 0.7
+   "secs": 0.6
   },
   {
    "label": "producthunt",
@@ -53,24 +53,24 @@
    "label": "reddit",
    "status": "empty",
    "count": 0,
-   "secs": 22.4
+   "secs": 22.2
   },
   {
    "label": "stackexchange",
    "status": "success",
-   "count": 117,
-   "secs": 3.6
+   "count": 119,
+   "secs": 3.7
   },
   {
    "label": "v2ex",
    "status": "success",
-   "count": 49,
+   "count": 52,
    "secs": 1.2
   },
   {
    "label": "weibo_hot",
    "status": "success",
-   "count": 52,
+   "count": 51,
    "secs": 1.4
   },
   {
