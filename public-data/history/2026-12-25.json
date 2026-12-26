@@ -529,7 +529,7 @@
    "age_hours": 11.6,
    "is_stale": false,
    "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
-   "summary": "PMF is absolutely, like, ephemeral and rented, and it's not, it's not an owned thing. Like, you can lose it at any point. We do about 2% of all pull requests on GitHub every day today and, uh, serve 10,000 companies: Nvidia, Coinbase, Scale. I think something like 10% of GDP growth last year was inference. Like, single-digit percentage of GDP growth last year was file read-to-cache write [laughs]. You have to delete ",
+   "summary": "PMF is absolutely, like, ephemeral and rented, and it's not, it's not an owned thing. Like, you can lose it at any point. We do about 2% of all pull requests on GitHub every day today and, uh, serve 10,000 companies: Nvidia, Coinbase, Scale. I think something like 10% of GDP growth last year was inference. Like, single-digit percentage of GDP growth last year was file read-to-cache write [laughs]. You have to delete",
    "source": "Follow Builders",
    "why_now": "来自精选建造者或官方来源，可能包含可复用的实践和判断。",
    "why_ignore": "未达到今日质量阈值或注意力预算，可在需要时再展开。",
